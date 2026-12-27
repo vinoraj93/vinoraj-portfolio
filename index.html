@@ -36,14 +36,14 @@ h2{font-size:32px;margin:56px 0 8px}.sub{color:var(--muted);max-width:680px;line
 .cta{margin-top:64px;background:linear-gradient(120deg,#052e16,#0f766e);border-radius:26px;padding:34px}
 .cta p{color:#d1fae5;max-width:620px;line-height:1.6}
 footer{color:var(--muted);text-align:center;padding:34px 20px;border-top:1px solid #ffffff14}
-.float{position:fixed;right:18px;bottom:18px;z-index:6;box-shadow:0 12px 30px #0008}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}section,.card,.step{animation:rise .7s ease both}.term{background:#020617;border:1px solid #22c55e44;border-radius:16px;padding:16px;font-family:ui-monospace,monospace;color:#86efac;margin-top:26px;max-width:520px}.term span{color:#e2e8f0}nav.links a{margin-right:16px;color:var(--muted);text-decoration:none;font-weight:600}details{background:#ffffff08;border-radius:14px;padding:16px;margin:10px 0}summary{font-weight:800;cursor:pointer}details p{color:var(--muted);line-height:1.6}.float{position:fixed;right:18px;bottom:18px;z-index:6;box-shadow:0 12px 30px #0008}
 @media(max-width:640px){.hero{padding-top:44px}}
 </style>
 </head>
 <body>
 <header><div class="nav">
 <div class="logo">Vinoraj<span>.</span></div>
-<nav><a class="btn" href="mailto:vinorajvino93@gmail.com?subject=Project%20enquiry">Let's talk ↗</a></nav>
+<nav class="links"><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a><a class="btn" href="mailto:vinorajvino93@gmail.com?subject=Project%20enquiry">Let's talk ↗</a></nav>
 </div></header>
 <main>
 <section class="hero">
@@ -57,6 +57,7 @@ footer{color:var(--muted);text-align:center;padding:34px 20px;border-top:1px sol
 </div>
 <a class="btn" href="mailto:vinorajvino93@gmail.com?subject=Project%20enquiry">Start a project</a>
 <a class="btn ghost" href="#projects">See real projects</a>
+<div class="term">deploy.sh<br><span>$ deploy --prod</span><br>status: live ✓ &nbsp; CI: passing ✓ &nbsp; uptime monitored</div>
 </section>
 
 <section id="about">
@@ -103,6 +104,15 @@ footer{color:var(--muted);text-align:center;padding:34px 20px;border-top:1px sol
 </div>
 </section>
 
+<section id="packages"><h2>Ways to work with me</h2><p class="sub">Clear packages so you know the next step before we talk. Final quote depends on scope, agreed before work starts.</p><div class="grid">
+<div class="card"><div class="tag">Starter</div><h3>Landing page / MVP</h3><p>One focused page or smallest useful product to prove your idea and start getting enquiries.</p><p><a href="mailto:vinorajvino93@gmail.com?subject=Starter%20package">Ask about Starter ↗</a></p></div>
+<div class="card"><div class="tag">Build</div><h3>Web or mobile app</h3><p>Full product build with accounts, database, admin tools and automated deploys.</p><p><a href="mailto:vinorajvino93@gmail.com?subject=Build%20package">Ask about Build ↗</a></p></div>
+<div class="card"><div class="tag">Improve</div><h3>Fix, speed up, grow</h3><p>Performance, UX, SEO and new features for a site or app you already have.</p><p><a href="mailto:vinorajvino93@gmail.com?subject=Improve%20package">Ask about Improve ↗</a></p></div></div></section>
+<section id="faq"><h2>Questions clients ask</h2>
+<details><summary>How fast can we start?</summary><p>Send a short email about your idea. I reply with honest next steps, a rough timeline and what the smallest useful first version looks like.</p></details>
+<details><summary>Do you work outside Manchester?</summary><p>Yes. I'm based in Greater Manchester and work with clients globally, with regular progress updates you can click and try.</p></details>
+<details><summary>Can you improve my existing site or app?</summary><p>Yes — UX, speed, SEO, contact flows and new features, measured against enquiries and users, not just looks.</p></details>
+<details><summary>What do you build with?</summary><p>React, TypeScript and Next.js for web; Flutter and React Native for mobile; Node.js, Python and PostgreSQL behind the scenes; AWS, Docker and CI/CD to ship safely.</p></details></section>
 <section class="cta" id="contact">
 <h2 style="margin-top:0">Have a project in mind?</h2>
 <p>Tell me what you're building and where it needs to get to. I'll reply with honest next steps, a rough timeline and what it would take — no obligation.</p>
