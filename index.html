@@ -46,6 +46,21 @@ html{scroll-behavior:smooth}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
 .burger{display:none;background:transparent;border:1px solid #a855f766;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
 @media(max-width:820px){nav.links a:not(.btn){display:none}nav.links.open{position:absolute;top:64px;right:16px;background:#0b0d17;border:1px solid #a855f755;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}nav.links.open a{display:block!important;margin:0}.burger{display:inline-block;margin-left:10px}.nav{padding:12px 16px}h1{font-size:42px}.hero{padding:36px 0 24px}.photo-card{max-width:340px}.chip{font-size:12px;padding:8px 10px}.btn{padding:11px 14px}.float{right:12px;bottom:12px}main{padding:0 16px 80px}}
+@keyframes gradmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.grad{background-size:200% auto;animation:gradmove 5s ease infinite}
+.photo-card{overflow:visible;will-change:transform}
+.chip{animation:floaty 5s ease-in-out infinite}.chip:nth-of-type(3){animation-delay:.8s}.chip:nth-of-type(4){animation-delay:1.6s}.chip:nth-of-type(5){animation-delay:2.2s}
+nav.links a,.card a{position:relative}
+nav.links a:after,.card a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .35s ease}
+nav.links a:hover:after,.card a:hover:after{width:100%}
+.btn{transition:transform .25s ease,box-shadow .25s ease}.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 32px #a855f766}
+.card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 20px 44px #a855f733}
+.reveal .card,.reveal .step{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .7s ease,transform .7s ease}
+.reveal.in .card,.reveal.in .step{opacity:1;transform:none}
+.reveal.in .card:nth-child(2),.reveal.in .step:nth-child(2){transition-delay:.12s}
+.reveal.in .card:nth-child(3),.reveal.in .step:nth-child(3){transition-delay:.24s}
+.reveal.in .card:nth-child(4),.reveal.in .step:nth-child(4){transition-delay:.36s}
+@media(max-width:820px){.chip[style*="bottom:16px;left"]{left:2px!important}.chip[style*="bottom:16px;right"]{right:2px!important}}
 </style>
 </head>
 <body>
@@ -136,5 +151,7 @@ html{scroll-behavior:smooth}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('#topnav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('topnav').classList.remove('open')));
+const pic=document.querySelector('.photo-card');
+addEventListener('scroll',()=>{const y=scrollY;if(pic&&y<900){pic.style.transform=`translateY(${y*.12}px) rotate(${y*.02}deg) scale(${1+Math.min(y/6000,.06)})`}}, {passive:true});
 </script></body>
 </html>
