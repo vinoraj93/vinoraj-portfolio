@@ -82,6 +82,19 @@ nav.links a:hover:after,.card a:hover:after{width:100%}
 .agent-log{max-height:220px;overflow:auto;margin:10px 0}.msg{background:#ffffff10;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}.msg.me{background:linear-gradient(135deg,#a855f755,#ec489955);text-align:right}
 .agent-row{display:flex;gap:8px}.agent-row input{flex:1;background:#ffffff10;border:1px solid #ffffff2a;border-radius:999px;padding:11px 14px;color:#fff}.agent-row button{border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer}
 .quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{background:#ffffff10;color:#fff;border:1px solid #a855f766;border-radius:999px;padding:7px 11px;cursor:pointer}
+/* 3D design */
+body{perspective:1200px}
+.hero-grid{transform-style:preserve-3d}
+.photo-card{transform-style:preserve-3d;cursor:grab;touch-action:pan-y}
+.photo-card:active{cursor:grabbing}
+.photo-card img{transform:translateZ(40px)}
+.chip{transform:translateZ(70px)}
+.card,.step{transform-style:preserve-3d;will-change:transform}
+.card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(-6deg) translateZ(18px)}
+.hero-cards .card:nth-child(odd):hover{transform:translateY(-10px) rotateX(7deg) rotateY(7deg)}
+h1{text-shadow:0 18px 44px rgba(168,85,247,.35)}
+.planet{position:absolute;inset:-38px;border-radius:50%;border:2px solid rgba(45,212,191,.35);transform:rotateX(68deg) rotateZ(-18deg);animation:spin 18s linear infinite;pointer-events:none}
+.planet:after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#2dd4bf 55%,#0f766e);box-shadow:0 0 22px #2dd4bf}
 </style>
 </head>
 <body>
@@ -97,7 +110,7 @@ nav.links a:hover:after,.card a:hover:after{width:100%}
 <p><a class="btn" href="mailto:vinorajse@gmail.com?subject=Project%20enquiry">Let's talk ↗</a> <a class="btn ghost" href="#projects">See real projects</a></p>
 <div class="badges"><span class="badge">FOCUS:</span><span class="badge">Web</span><span class="badge">Mobile</span><span class="badge">Cloud</span></div>
 <div class="badges"><span class="badge"><b style="color:#84cc16">●</b> Available for work</span><span class="badge">Working globally</span><span class="badge">React · Node · Flutter</span></div>
-</div><div class="photo-card">
+</div><div class="photo-card" id="photoCard"><div class="planet"></div>
 <img src="vinoraj.jpg" alt="Vinoraj Sinnarasa, software engineer">
 <div class="chip" style="top:16px;left:16px">&lt;/&gt;</div>
 <div class="chip" style="top:76px;left:16px"><small>Role</small><b>Software Engineer</b></div>
@@ -192,5 +205,11 @@ if(q.includes('where')||q.includes('manchester')||q.includes('location'))return 
 return 'Good question. For the fastest answer, email vinorajse@gmail.com — or ask me about services, projects, or hiring Vinoraj.'}
 function askAgent(q){const log=document.getElementById('agentLog');log.innerHTML+='<div class="msg me">'+q+'</div><div class="msg">'+agentReply(q)+'</div>';log.scrollTop=log.scrollHeight}
 function sendAgent(){const i=document.getElementById('agentInput');if(!i.value.trim())return;askAgent(i.value.trim());i.value=''}
+const pc=document.getElementById('photoCard');let drag=false,sx=0,ry=0;
+if(pc){pc.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;pc.setPointerCapture(e.pointerId)});
+pc.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-sx)*.45;sx=e.clientX;pc.style.transform=`rotateY(${ry}deg) rotateX(4deg)`});
+pc.addEventListener('pointerup',()=>drag=false);
+pc.addEventListener('pointerleave',()=>drag=false);}
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-8px) rotateX(${-y*12}deg) rotateY(${x*12}deg) translateZ(14px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 </script></body>
 </html>
